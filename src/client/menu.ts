@@ -4,6 +4,7 @@ import { Store } from "./store";
 import { loadMain, toggleFullScreen } from "./window";
 import { createSettingsWindow } from "./views/settings/settings";
 import { GlobalSettings } from "@common/utils";
+import { createTimelinePicker } from "./views/timeline/timeline";
 import { createModsWindow } from "./views/mods/mods";
 import { SettingsManager } from "@server/settings";
 import { createMultiplayerSettings } from "./views/multiplayer/multiplayer";
@@ -92,6 +93,19 @@ const startMenu = (
     ]
   };
 
+  const timeline: MenuItemConstructorOptions | null = gameServer === null ? null : {
+    id: '3',
+    label: 'Timeline',
+    click: () => createTimelinePicker(mainWindow, popups, serverSettings, gameServer)
+  };
+
+  if (timeline !== null && process.platform === 'darwin') {
+    timeline.submenu = [{
+      label: 'Timeline Picker',
+      click: () => createTimelinePicker(mainWindow, popups, serverSettings, gameServer)
+    }];
+  }
+
   // on Mac, stuff like copying/pasting does not work without this
   const edit: MenuItemConstructorOptions = {
     id: '4',
@@ -115,8 +129,8 @@ const startMenu = (
   }
 
   const menuTemplate = process.platform === 'darwin' ? 
-    [app, options, edit, view] : 
-    [options, view];
+    [app, options, ...(timeline === null ? [] : [timeline]), edit, view] : 
+    [options, ...(timeline === null ? [] : [timeline]), view];
 
   const menu = Menu.buildFromTemplate(menuTemplate);
   Menu.setApplicationMenu(menu);
