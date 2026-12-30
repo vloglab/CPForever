@@ -4,10 +4,10 @@
     "rootDir": "src",
     "outDir": "compiled",
     "paths": {
-      "@client/*": ["./src/client/*"],
-      "@common/*": ["./src/common/*"],
-      "@server/*": ["./src/server/*"],
-      "*": ["./node_modules/*"]
+      "@client/*": ["client/*"],
+      "@common/*": ["common/*"],
+      "@server/*": ["server/*"],
+      "*": ["node_modules/*"]
     }
   }
 }
