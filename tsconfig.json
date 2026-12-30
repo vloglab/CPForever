@@ -8,6 +8,7 @@
     "strict": false,
     "rootDir": "src",
     "outDir": "compiled",
+    "baseUrl": ".",
     "paths": {
       "@client/*": ["./src/client/*"],
       "@common/*": ["./src/common/*"],
