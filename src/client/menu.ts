@@ -44,6 +44,10 @@ const startMenu = (
           label: 'Open Commands',
           accelerator: 'CommandOrControl+D',
           click: () => createCommands(mainWindow, popups, serverSettings, gameServer)
+        },
+        {
+          label: 'Open Timeline Picker',
+          click: () => createTimelinePicker(mainWindow, popups, serverSettings, gameServer)
         }
       ]),
       {
@@ -86,20 +90,6 @@ const startMenu = (
     ]
   };
 
-  const timeline: MenuItemConstructorOptions | null = gameServer === null ? null : {
-    id: '3',
-    label: 'Timeline',
-    click: () => createTimelinePicker(mainWindow, popups, serverSettings, gameServer)
-  };
-
-  // only adding the submenu if Mac, because empty submenu leads to it not working on other OSes, and it's a necessary Mac feature
-  if (timeline !== null && process.platform === 'darwin') {
-    timeline.submenu = [{ 
-      label: 'Timeline Picker', 
-      click: () => createTimelinePicker(mainWindow, popups, serverSettings, gameServer)
-    }];
-  }
-
   // on Mac, stuff like copying/pasting does not work without this
   const edit: MenuItemConstructorOptions = {
     id: '4',
@@ -123,8 +113,8 @@ const startMenu = (
   }
 
   const menuTemplate = process.platform === 'darwin' ? 
-    [app, options, ...(timeline === null ? [] : [timeline]), edit, view] : 
-    [options, ...(timeline === null ? [] : [timeline]), view];
+    [app, options, edit, view] : 
+    [options, view];
 
   const menu = Menu.buildFromTemplate(menuTemplate);
   Menu.setApplicationMenu(menu);

@@ -99,7 +99,7 @@ export class SettingsManager {
   readVersion(object: any): Version {
     const value = object['version'];
     if (value === undefined || !isVersionValid(value)) {
-      return '2010-10-25';
+      return '2016-01-01';
     } else {
       return value;
     }
