@@ -1,5 +1,5 @@
-import { contextBridge, ipcRenderer } from 'electron';
+import { ipcRenderer } from 'electron';
 
-contextBridge.exposeInMainWorld('clubPenguin', {
-  openSettings: () => ipcRenderer.send('open-settings')
+ipcRenderer.on('open-settings-from-game', () => {
+  ipcRenderer.send('open-settings');
 });

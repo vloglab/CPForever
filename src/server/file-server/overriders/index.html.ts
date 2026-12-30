@@ -29,38 +29,6 @@ function injectRuffleIntoHtml(html: string, ip: string, loginPort: number, world
   return html.replace('</head>', `${injectedScript}</head>`);
 }
 
-function injectOptionsButton(html: string) {
-  const button = `
-    <style>
-      #waddle-forever-options-button {
-        position: fixed;
-        right: 14px;
-        bottom: 14px;
-        z-index: 2147483647;
-        padding: 7px 14px;
-        border: 2px solid #003366;
-        border-radius: 8px;
-        background: #ffcc00;
-        color: #003366;
-        box-shadow: 0 2px 0 #003366;
-        font: bold 14px Arial, sans-serif;
-        cursor: pointer;
-      }
-      #waddle-forever-options-button:hover {
-        background: #ffe066;
-      }
-    </style>
-    <button id="waddle-forever-options-button" type="button" aria-label="Options">Options</button>
-    <script>
-      document.getElementById('waddle-forever-options-button').addEventListener('click', () => {
-        window.clubPenguin.openSettings();
-      });
-    </script>
-  `;
-
-  return html.replace(/<\/body>/i, `${button}</body>`);
-}
-
 export async function overrideIndexHtml(d: GameData, s: SettingsManager, b: Buffer | string): Promise<Buffer | string> {
   let newFileRef: string | null = null;
 
@@ -84,5 +52,5 @@ export async function overrideIndexHtml(d: GameData, s: SettingsManager, b: Buff
     b = b.toString();
   }
 
-  return injectOptionsButton(injectRuffleIntoHtml(b, s.targetIP, s.loginPort, s.worldPort));
+  return injectRuffleIntoHtml(b, s.targetIP, s.loginPort, s.worldPort);
 }

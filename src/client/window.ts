@@ -19,6 +19,12 @@ function getIP(clientSettings: GlobalSettings, serverSettings: SettingsManager) 
   return serverSettings.targetIP;
 }
 
+function isAccountManagementUrl(url: string): boolean {
+  const destination = new URL(url);
+  const isClubPenguinDomain = destination.hostname === 'clubpenguin.com' || destination.hostname.endsWith('.clubpenguin.com');
+  return isClubPenguinDomain && /account|manage|parents/i.test(destination.pathname);
+}
+
 export const toggleFullScreen = (store: Store, mainWindow: BrowserWindow) => {
   const fullScreen = !store.private.get("fullScreen");
 
@@ -52,10 +58,29 @@ export const createWindow = async (store: Store, clientSettings: GlobalSettings,
 
   loadMain(mainWindow, clientSettings, serverSettings);
 
+  const openSettingsFromGame = (url: string) => {
+    if (isAccountManagementUrl(url)) {
+      mainWindow.webContents.send('open-settings-from-game');
+      return true;
+    }
+    return false;
+  };
+
   mainWindow.webContents.on('will-navigate', (event, url) => {
+    if (openSettingsFromGame(url)) {
+      event.preventDefault();
+      return;
+    }
+
     if (!url.includes('localhost') || !url.includes(getIP(clientSettings, serverSettings))) {
       event.preventDefault();
       shell.openExternal(url);
+    }
+  });
+
+  mainWindow.webContents.on('new-window', (event, url) => {
+    if (openSettingsFromGame(url)) {
+      event.preventDefault();
     }
   });
 

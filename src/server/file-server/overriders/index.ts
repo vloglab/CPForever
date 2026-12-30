@@ -2,6 +2,7 @@ import { SettingsManager } from "@server/settings";
 import { GameData } from "@server/timelines/game-data";
 import { makeSwf30Fps } from "./30fps";
 import { overrideIndexHtml } from "./index.html";
+import { overrideGameStrings } from "./game-strings";
 import { overrideLoadSwf } from "./load.swf";
 import { overrideDanceContest, overrideJPALevelSelector, overrideThinIce, overrideRollerscape } from "./mods";
 import { overrideMyPuffle } from "./mypuffle";
@@ -16,6 +17,7 @@ export const OVERRIDERS: Record<string, OverriderFunction> = {
   'play/v2/load.swf': makeSwf30Fps,
   'boots.swf': makeSwf30Fps,
   'play/v2/client/club_penguin.swf': makeSwf30Fps,
+  'play/en/web_service/game_configs/game_strings.json': overrideGameStrings,
   'play/v2/games/book1/bootstrap.swf': overrideMyPuffle,
   'play/v2/games/dancing/dance.swf': overrideDanceContest,
   'play/v2/games/jetpack/JetpackAdventures.swf': overrideJPALevelSelector,
