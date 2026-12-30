@@ -4,7 +4,6 @@ import { Store } from "./store";
 import { loadMain, toggleFullScreen } from "./window";
 import { createSettingsWindow } from "./views/settings/settings";
 import { GlobalSettings } from "@common/utils";
-import { createTimelinePicker } from "./views/timeline/timeline";
 import { createModsWindow } from "./views/mods/mods";
 import { SettingsManager } from "@server/settings";
 import { createMultiplayerSettings } from "./views/multiplayer/multiplayer";
@@ -44,10 +43,6 @@ const startMenu = (
           label: 'Open Commands',
           accelerator: 'CommandOrControl+D',
           click: () => createCommands(mainWindow, popups, serverSettings, gameServer)
-        },
-        {
-          label: 'Open Timeline Picker',
-          click: () => createTimelinePicker(mainWindow, popups, serverSettings, gameServer)
         }
       ]),
       {
