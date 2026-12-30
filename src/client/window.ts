@@ -38,6 +38,7 @@ export const createWindow = async (store: Store, clientSettings: GlobalSettings,
     title: "Loading...",
     webPreferences: {
       plugins: true,
+      preload: path.join(__dirname, 'main-preload.js')
     },
   });
 

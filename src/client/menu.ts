@@ -1,4 +1,4 @@
-import { BrowserWindow, Menu, MenuItemConstructorOptions } from "electron";
+import { BrowserWindow, ipcMain, Menu, MenuItemConstructorOptions } from "electron";
 import { enableOrDisableDiscordRPC, enableOrDisableDiscordRPCLocationTracking } from "./discord";
 import { Store } from "./store";
 import { loadMain, toggleFullScreen } from "./window";
@@ -19,6 +19,13 @@ const startMenu = (
   popups: Popups,
   gameServer: WorldServer
 ) => {
+  ipcMain.removeAllListeners('open-settings');
+  ipcMain.on('open-settings', (event) => {
+    if (event.sender === mainWindow.webContents && gameServer !== null) {
+      createSettingsWindow(mainWindow, popups, serverSettings, gameServer);
+    }
+  });
+
   const app: MenuItemConstructorOptions = { 
     id: '0', 
     role: 'appMenu'
