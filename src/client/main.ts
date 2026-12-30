@@ -154,7 +154,7 @@ Select 'Boot Serverless' to ignore this error, or check out the error to see the
       message: `Welcome to Waddle Forever! If you know nothing about this client, you might be confused about some things:
 - You don't need to create an account, just log in with any name or password
 - The game is entirely offline
-- You can choose the day in the timeline, use commands, and more through the menu
+- You can use commands and more through the Options button in the game toolbar
 
 These are the most important things, but there is a full list of questions in our FAQ. If you're ever lost, you can read it in our website.`,
       cancelId: 2
